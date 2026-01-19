@@ -1,18 +1,38 @@
 using RegistroEstudianteJEG.Components;
+using Microsoft.EntityFrameworkCore;
+using RegistroEstudianteJEG.DAL;
+using RegistroEstudianteJEG.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
-var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+builder.Services.AddDbContext<RegistroEstudianteContexto>(options =>
+    options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+
+ 
+
+
+var  Constructor = builder.Configuration.GetConnectionString("SqliteConStr");
+
+
+
+builder.Services.AddDbContextFactory<RegistroEstudianteContexto>(options =>
+    options.UseSqlite("ConStr"));
+
+builder.Services.AddScoped<RegistroEstudianteService>();
+
+
+
+
+
+var app = builder.Build();
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error", createScopeForErrors: true);
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
